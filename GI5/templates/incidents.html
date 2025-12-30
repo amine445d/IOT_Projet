@@ -7,7 +7,18 @@
     <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
 </head>
 <body>
-    <p class="nav-links"><a href="{% url 'dashboard' %}">← Retour au dashboard</a></p>
+    <div class="nav-links">
+        <a href="{% url 'dashboard' %}">← Retour au dashboard</a>
+        {% if user.is_authenticated %}
+            <span style="margin: 0 10px;">|</span>
+            <a href="{% url 'admin:index' %}">Interface Admin</a>
+            <span style="margin: 0 10px;">|</span>
+            <a href="{% url 'logout' %}" style="color: #dc2626;">Déconnexion</a>
+        {% else %}
+            <span style="margin: 0 10px;">|</span>
+            <a href="{% url 'login' %}">Connexion Admin</a>
+        {% endif %}
+    </div>
 
     <div class="page-card">
         <h2>Archives des incidents (DHT11)</h2>

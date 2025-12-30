@@ -1,6 +1,22 @@
 const API_URL = "/latest/";
 const POST_URL = "/api/post/";
 
+// Fonction pour récupérer le cookie CSRF
+function getCookie(name) {
+  let cookieValue = null;
+  if (document.cookie && document.cookie !== '') {
+    const cookies = document.cookie.split(';');
+    for (let i = 0; i < cookies.length; i++) {
+      const cookie = cookies[i].trim();
+      if (cookie.substring(0, name.length + 1) === (name + '=')) {
+        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+        break;
+      }
+    }
+  }
+  return cookieValue;
+}
+
 function formatValue(value, suffix) {
   if (value === undefined || value === null || Number.isNaN(value)) {
     return "--";
@@ -64,9 +80,25 @@ function bindManualForm() {
 
     resultEl.textContent = "Envoi...";
     try {
+      // Récupérer le token CSRF (depuis la variable globale ou le cookie)
+      const csrftoken = typeof CSRF_TOKEN !== 'undefined' && CSRF_TOKEN !== '' 
+        ? CSRF_TOKEN 
+        : (getCookie('csrftoken') || document.querySelector('[name=csrfmiddlewaretoken]')?.value);
+      
+      console.log('CSRF Token:', csrftoken ? 'Found' : 'Not found');
+      
+      const headers = { 
+        "Content-Type": "application/json",
+      };
+      
+      // Ajouter le token CSRF si disponible
+      if (csrftoken && csrftoken !== 'NOTPROVIDED') {
+        headers["X-CSRFToken"] = csrftoken;
+      }
+      
       const res = await fetch(POST_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: headers,
         body: JSON.stringify({ temp, hum })
       });
       const payload = await res.json();

@@ -3,10 +3,14 @@ from .serializers import DHT11serialize
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import generics
+from rest_framework.authentication import SessionAuthentication
+from rest_framework.permissions import AllowAny
 from django.utils.dateparse import parse_date
 from django.conf import settings
 from django.core.mail import send_mail
-from .utils import send_telegram, send_call_alert
+from django.utils.decorators import method_decorator
+from django.views.decorators.csrf import csrf_exempt
+from .utils import send_telegram, send_call_alert, detecter_incident
 from twilio.rest import Client
 
 
@@ -49,15 +53,33 @@ def Dlist(request):
 # ============================================================
 
 class Dhtviews(generics.CreateAPIView):
+    """
+    Vue API pour créer des données DHT11.
+    API publique sans authentification ni CSRF pour permettre l'envoi depuis Arduino.
+    """
     queryset = Dht11.objects.all()
     serializer_class = DHT11serialize
+    
+    # Désactiver l'authentification par session (qui nécessite CSRF)
+    # et permettre l'accès public
+    authentication_classes = []  # Pas d'authentification
+    permission_classes = [AllowAny]  # Accès public
 
     def perform_create(self, serializer):
         instance = serializer.save()
         temp = instance.temp
 
-        # ============= Alertes si température trop élevée =============
-        if temp > 20:  # SEUIL configurable
+        # ============= Détection automatique des incidents (température hors plage 2-8°C) =============
+        if temp is not None:
+            incident = detecter_incident(instance)
+            # Si un incident existe, vérifier l'escalade automatique basée sur le temps
+            if incident:
+                from DHT.utils import verifier_escalade_automatique
+                # Vérifier et escalader automatiquement si nécessaire (basé sur le temps)
+                verifier_escalade_automatique(incident, delai_minutes=30)
+
+        # ============= Alertes si température trop élevée (> 20°C) =============
+        if temp and temp > 20:  # SEUIL configurable
             # 1) EMAIL ALERT
             try:
                 send_mail(
