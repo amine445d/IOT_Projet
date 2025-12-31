@@ -3,30 +3,34 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Historique Humidité</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historique Humidité - Projet Amine</title>
     <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <div class="nav-links">
-        <a href="{% url 'dashboard' %}">← Retour au dashboard</a>
+        <a href="{% url 'dashboard' %}"><i class="fas fa-arrow-left"></i> Retour au dashboard</a>
         {% if user.is_authenticated %}
             <span style="margin: 0 10px;">|</span>
-            <a href="{% url 'admin:index' %}">Interface Admin</a>
+            <a href="{% url 'admin:index' %}"><i class="fas fa-cog"></i> Interface Admin</a>
             <span style="margin: 0 10px;">|</span>
-            <a href="{% url 'logout' %}" style="color: #dc2626;">Déconnexion</a>
+            <a href="{% url 'logout' %}" style="color: #fca5a5;"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
         {% else %}
             <span style="margin: 0 10px;">|</span>
-            <a href="{% url 'login' %}">Connexion Admin</a>
+            <a href="{% url 'login' %}"><i class="fas fa-sign-in-alt"></i> Connexion Admin</a>
         {% endif %}
     </div>
-    <h2>Historique Humidité</h2>
+    <h2><i class="fas fa-tint"></i> Historique Humidité - Projet Amine</h2>
     <div class="filters">
-        <label>Début: <input type="date" id="start"></label>
-        <label>Fin: <input type="date" id="end"></label>
-        <button id="load-btn">Charger</button>
+        <label><i class="fas fa-calendar-alt"></i> Début: <input type="date" id="start"></label>
+        <label><i class="fas fa-calendar-check"></i> Fin: <input type="date" id="end"></label>
+        <button id="load-btn"><i class="fas fa-sync-alt"></i> Charger</button>
     </div>
-    <canvas id="chart" height="120"></canvas>
+    <div class="page-card" style="margin-top: 24px;">
+        <canvas id="chart" height="120"></canvas>
+    </div>
 
     <script>
         let chart;
@@ -50,16 +54,55 @@
                     datasets: [{
                         label: "Humidité (%)",
                         data: hums,
-                        borderColor: "rgba(54,162,235,1)",
-                        backgroundColor: "rgba(54,162,235,0.1)",
-                        tension: 0.2,
-                        pointRadius: 3
+                        borderColor: "#06b6d4",
+                        backgroundColor: "rgba(6, 182, 212, 0.1)",
+                        borderWidth: 3,
+                        tension: 0.4,
+                        pointRadius: 4,
+                        pointBackgroundColor: "#06b6d4",
+                        pointBorderColor: "#ffffff",
+                        pointBorderWidth: 2,
+                        fill: true
                     }]
                 },
                 options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    family: 'Poppins',
+                                    size: 14,
+                                    weight: '600'
+                                },
+                                color: '#1e293b'
+                            }
+                        }
+                    },
                     scales: {
-                        y: { title: { display: true, text: "%" } },
-                        x: { ticks: { maxRotation: 45, minRotation: 45 } }
+                        y: { 
+                            title: { 
+                                display: true, 
+                                text: "Humidité (%)",
+                                font: {
+                                    family: 'Poppins',
+                                    size: 14,
+                                    weight: '600'
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            }
+                        },
+                        x: { 
+                            ticks: { maxRotation: 45, minRotation: 45 },
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            }
+                        }
                     }
                 }
             });

@@ -3,40 +3,42 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Archives des incidents (DHT11)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archives des incidents (DHT11) - Projet Amine</title>
     <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <div class="nav-links">
-        <a href="{% url 'dashboard' %}">← Retour au dashboard</a>
+        <a href="{% url 'dashboard' %}"><i class="fas fa-arrow-left"></i> Retour au dashboard</a>
         {% if user.is_authenticated %}
             <span style="margin: 0 10px;">|</span>
-            <a href="{% url 'admin:index' %}">Interface Admin</a>
+            <a href="{% url 'admin:index' %}"><i class="fas fa-cog"></i> Interface Admin</a>
             <span style="margin: 0 10px;">|</span>
-            <a href="{% url 'logout' %}" style="color: #dc2626;">Déconnexion</a>
+            <a href="{% url 'logout' %}" style="color: #fca5a5;"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
         {% else %}
             <span style="margin: 0 10px;">|</span>
-            <a href="{% url 'login' %}">Connexion Admin</a>
+            <a href="{% url 'login' %}"><i class="fas fa-sign-in-alt"></i> Connexion Admin</a>
         {% endif %}
     </div>
 
     <div class="page-card">
-        <h2>Archives des incidents (DHT11)</h2>
+        <h2><i class="fas fa-exclamation-triangle"></i> Archives des incidents (DHT11) - Projet Amine</h2>
         <p class="subtitle">Derniers relevés classés par statut (Normal / Alerte basse / Alerte haute).</p>
 
         <div class="table-wrapper">
             <table class="table">
                 <thead>
                     <tr>
-                        <th>ID</th>
-                        <th>Date</th>
-                        <th>Temp (°C)</th>
-                        <th>Hum (%)</th>
-                        <th>Statut</th>
+                        <th><i class="fas fa-hashtag"></i> ID</th>
+                        <th><i class="fas fa-calendar"></i> Date</th>
+                        <th><i class="fas fa-thermometer-half"></i> Temp (°C)</th>
+                        <th><i class="fas fa-tint"></i> Hum (%)</th>
+                        <th><i class="fas fa-info-circle"></i> Statut</th>
                     </tr>
                 </thead>
                 <tbody id="incident-body">
-                    <tr><td colspan="5">Chargement...</td></tr>
+                    <tr><td colspan="5"><i class="fas fa-spinner fa-spin"></i> Chargement...</td></tr>
                 </tbody>
             </table>
         </div>

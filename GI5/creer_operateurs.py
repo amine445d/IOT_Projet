@@ -11,26 +11,26 @@ django.setup()
 
 from DHT.models import Operateur
 
-# Créer les 3 opérateurs
+# Créer les 3 opérateurs pour Amine
 operateurs_data = [
     {
-        'nom': 'Opérateur 1',
-        'email': 'ssamhou86@gmail.com',  # ⚠️ À modifier avec les vrais emails
-        'telephone': '',
+        'nom': 'Amine Operateur 1',
+        'email': 'amine.operateur1@example.com',  # ⚠️ À modifier avec les vrais emails
+        'telephone': '+33123456780',
         'ordre_escalade': 1,
         'actif': True
     },
     {
-        'nom': 'Opérateur 2',
-        'email': 'eljemlihoussam@gmail.com',  # ⚠️ À modifier avec les vrais emails
-        'telephone': '+33123456790',
+        'nom': 'Amine Operateur 2',
+        'email': 'amine.operateur2@example.com',  # ⚠️ À modifier avec les vrais emails
+        'telephone': '+33123456781',
         'ordre_escalade': 2,
         'actif': True
     },
     {
-        'nom': 'Opérateur 3',
-        'email': 'eljemlihoussam@gmail.com',  # ⚠️ À modifier avec les vrais emails
-        'telephone': '+33123456791',
+        'nom': 'Amine Operateur 3',
+        'email': 'amine.operateur3@example.com',  # ⚠️ À modifier avec les vrais emails
+        'telephone': '+33123456782',
         'ordre_escalade': 3,
         'actif': True
     },

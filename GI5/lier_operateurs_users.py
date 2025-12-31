@@ -29,21 +29,22 @@ for op in operateurs:
     user = User.objects.filter(email=op.email).first()
     
     if not user:
-        # Créer un nouvel utilisateur
-        username = f"operateur{op.ordre_escalade}"
+        # Créer un nouvel utilisateur pour Amine
+        username = f"amine_operateur{op.ordre_escalade}"
         # Vérifier si le username existe déjà
         if User.objects.filter(username=username).exists():
-            username = f"operateur{op.ordre_escalade}_{op.id}"
+            username = f"amine_operateur{op.ordre_escalade}_{op.id}"
         
         user = User.objects.create_user(
             username=username,
             email=op.email,
-            password='operateur123',  # Mot de passe par défaut - À CHANGER !
-            first_name=op.nom.split()[0] if op.nom.split() else op.nom,
+            password='amine123',  # Mot de passe par défaut - À CHANGER !
+            first_name='Amine',
+            last_name=f'Operateur {op.ordre_escalade}',
             is_staff=False,
             is_active=True
         )
-        print(f"  [CREÉ] Utilisateur cree: {username} (mot de passe: operateur123)")
+        print(f"  [CREÉ] Utilisateur cree: {username} (mot de passe: amine123)")
     else:
         print(f"  [TROUVE] Utilisateur existant: {user.username}")
     
@@ -54,7 +55,7 @@ for op in operateurs:
 
 print("\n" + "=" * 60)
 print("\n[IMPORTANT]")
-print("1. Les mots de passe par defaut sont 'operateur123'")
+print("1. Les mots de passe par defaut sont 'amine123'")
 print("2. Demandez aux operateurs de changer leur mot de passe apres la premiere connexion")
 print("3. Vous pouvez creer des utilisateurs manuellement dans l'admin Django")
 print("4. Puis lier les operateurs aux utilisateurs dans l'admin Django")
